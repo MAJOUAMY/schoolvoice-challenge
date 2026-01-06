@@ -1,0 +1,23 @@
+$primary-blue: #007bff; 
+$white: #ffffff;
+$text-dark: #333333;
+$text-light: #666666;
+$background-color: #0088ff; 
+$bg-light: #f4f6f8;
+
+$rank-1-color: #ff4d4f;
+$rank-2-color: #ffc107;
+$rank-3-color: #00b96b;
+
+$font-en: 'Poppins', sans-serif;
+$font-ar: 'IBM Plex Sans Arabic', sans-serif;
+
+@mixin card-shadow {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

@@ -1,0 +1,421 @@
+@use '../variables' as *;
+
+.leaderboard-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    // padding-top: 2rem;
+    box-sizing: border-box;
+
+    &.rtl {
+        direction: rtl;
+        font-family: $font-ar;
+
+        .top-bar {
+            flex-direction: row-reverse;
+        }
+
+        .podium-section {
+            @media (min-width: 769px) {
+                .rank-2 {
+                    order: 3;
+                }
+
+                .rank-3 {
+                    order: 1;
+                }
+
+          
+            }
+        }
+    }
+
+    &.ltr {
+        direction: ltr;
+        font-family: $font-en;
+    }
+
+    .leaderboard-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 65%;
+        background-color: $background-color;
+        z-index: 0;
+
+    }
+
+
+    .top-bar {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        right: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 2;
+
+        .app-logo {
+            height: 30px;
+            filter: brightness(0) invert(1);
+        }
+
+        .lang-toggle {
+            cursor: pointer;
+            color: $white;
+            font-weight: bold;
+            opacity: 0.8;
+
+            &:hover {
+                opacity: 1;
+            }
+        }
+    }
+
+    .header-section {
+        text-align: center;
+        margin-top: 4rem;
+        margin-bottom: 3rem;
+        position: relative;
+        z-index: 1;
+        color: $white;
+
+        .school-info {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            // margin-top: 30px;
+            gap: 1rem;
+
+            @media (max-width: 768px) {
+                flex-direction: column;
+            }
+
+            .school-logo {
+                width: 80px;
+                height: 80px;
+                border-radius: 50%;
+                background-color: $white;
+                padding: 5px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+
+                @media (max-width: 768px) {
+                    width: 60px;
+                    height: 60px;
+                }
+
+                img {
+                    width: 90%;
+                    height: 90%;
+                    object-fit: contain;
+                }
+            }
+
+            .school-text {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+
+                @media (max-width: 768px) {
+                    align-items: center;
+                }
+
+                .page-title {
+                    font-size: 1.2rem;
+                    opacity: 0.9;
+                    margin-bottom: 0.2rem;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                }
+
+                h1 {
+                    font-size: 2.5rem;
+                    margin: 0;
+                    font-weight: 700;
+                    line-height: 1.1;
+
+                    @media (max-width: 768px) {
+                        font-size: 1.8rem;
+                    }
+                }
+            }
+        }
+
+
+
+    }
+
+    .podium-section {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        gap: 6rem;
+        width: 100%;
+        max-width: 900px;
+        margin-bottom: 6rem;
+        position: relative;
+        z-index: 1;
+
+        @media (max-width: 768px) {
+            flex-direction: column;
+            align-items: center;
+            gap: 4rem;
+        }
+    }
+
+    .student-card {
+        background: $white;
+        color: $text-dark;
+        border-radius: 10px;
+        padding: 4.5rem 2rem 2.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 260px;
+        max-width: 260px;
+        position: relative;
+        overflow: visible;
+        margin-top: 45px;
+        @include card-shadow;
+        transition: transform 0.3s ease;
+
+        &:hover {
+            transform: translateY(-5px);
+        }
+
+        &.rank-1 {
+            order: 2;
+
+            z-index: 2;
+
+            @media (max-width: 768px) {
+                order: 1;
+            }
+
+            @media (min-width: 769px) {
+                margin-bottom: 6rem;
+            }
+
+            .points-badge,
+            .rank-circle {
+                background-color: $rank-1-color;
+            }
+
+            .avatar-wrapper {
+                border-color: $rank-1-color;
+            }
+        }
+
+        &.rank-2 {
+            order: 1;
+
+            @media (max-width: 768px) {
+                order: 2;
+            }
+
+            @media (min-width: 769px) {
+                margin-bottom: 3rem;
+            }
+
+            .points-badge,
+            .rank-circle {
+                background-color: $rank-2-color;
+            }
+
+            .avatar-wrapper {
+                border-color: $rank-2-color;
+            }
+        }
+
+        &.rank-3 {
+            order: 3;
+
+            @media (max-width: 768px) {
+                order: 3;
+            }
+
+
+
+            .points-badge,
+            .rank-circle {
+                background-color: $rank-3-color;
+            }
+
+            .avatar-wrapper {
+                border-color: $rank-3-color;
+            }
+        }
+
+        .crown-icon {
+            position: absolute;
+            top: -60px;
+            width: 32px;
+            height: 32px;
+            z-index: 3;
+        }
+
+        .avatar-wrapper {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 4px solid;
+
+            overflow: hidden;
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: $white;
+            box-shadow: 0 0 0 4px $white;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        .student-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+            text-align: center;
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .rank-label {
+            font-size: 0.8rem;
+            color: $text-light;
+            margin-bottom: 1rem;
+        }
+
+        .points-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1.5rem;
+
+            &::before {
+                content: '';
+                position: absolute;
+                width: 100%;
+                height: 2px;
+                background-color: #f0f0f0;
+                z-index: 0;
+            }
+
+            .points-badge {
+                position: relative;
+                z-index: 1;
+                padding: 0.5rem 1.5rem;
+                border-radius: 25px;
+                color: $white;
+                font-weight: 700;
+                min-width: 100px;
+                text-align: center;
+                font-size: 1rem;
+            }
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            padding-top: 1rem;
+
+            font-size: 0.8rem;
+            color: $text-dark;
+
+            .stat-item {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+
+                img {
+                    width: 16px;
+                    height: 16px;
+                    opacity: 0.6;
+                }
+            }
+        }
+
+        .rank-circle {
+            position: absolute;
+            bottom: -60px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: $white;
+            @include flex-center;
+            font-weight: 700;
+            font-size: 1.2rem;
+
+            @media (max-width: 768px) {
+                bottom: -20px;
+            }
+        }
+    }
+
+    .others-list {
+        width: 100%;
+        max-width: 800px;
+        background: $white;
+        border-radius: 12px;
+        padding: 1rem;
+        margin-top: 2rem;
+        margin-bottom: 3rem;
+        z-index: 1;
+        @include card-shadow;
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            .rank-num {
+                width: 40px;
+                font-weight: 700;
+                color: $text-light;
+                text-align: center;
+            }
+
+            .avatar-small {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                margin: 0 1rem;
+                object-fit: cover;
+                background: #eee;
+            }
+
+            .info {
+                flex: 1;
+                font-weight: 600;
+            }
+
+            .points {
+                font-weight: 700;
+                color: $background-color;
+            }
+        }
+    }
+}

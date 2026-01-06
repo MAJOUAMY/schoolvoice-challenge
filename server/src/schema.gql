@@ -1,0 +1,36 @@
+# GraphQL schema example
+#
+# https://gqlgen.com/getting-started/
+
+scalar StudentID # integer
+scalar SchoolID # integer
+scalar CloudStorageFileURL # string
+type LocalizedName {
+  ar: String!
+  en: String!
+}
+
+type School {
+  id: SchoolID!
+  name: LocalizedName!
+  image: CloudStorageFileURL
+}
+
+type SchoolScopedLeaderboardData {
+  school: School!
+  students: [LeaderboardStudentEntry!]!
+}
+
+type LeaderboardStudentEntry {
+  id: StudentID!
+  name: LocalizedName!
+  grade: String!
+  section: String!
+  schoolName: LocalizedName!
+  points: Int!
+  studentImage: CloudStorageFileURL
+}
+
+type Query {
+  studentsLeaderboard(schoolId: SchoolID!): SchoolScopedLeaderboardData!
+}
